@@ -17,6 +17,23 @@ xcrun swiftc -O -parse-as-library \
   -o "$APP/Contents/MacOS/ScreenRecorder"
 
 cp Info.plist "$APP/Contents/Info.plist"
+
+# --- Version stamping (single source of truth: VERSION file + Git) ---
+VERSION="$(grep -v '^[[:space:]]*#' VERSION 2>/dev/null | head -1 | tr -d '[:space:]')"
+VERSION="${VERSION:-0.0.0}"
+if git rev-parse --git-dir >/dev/null 2>&1; then
+  BUILD="$(git rev-list --count HEAD)"                       # commit count → build number
+  COMMIT="$(git rev-parse --short HEAD)"
+  git diff --quiet HEAD -- . 2>/dev/null || COMMIT="${COMMIT}-dirty"
+else
+  BUILD="$(date +%Y%m%d%H%M)"                                # no Git yet → timestamp
+  COMMIT="local"
+fi
+PLIST="$APP/Contents/Info.plist"
+plutil -replace CFBundleShortVersionString -string "$VERSION" "$PLIST"
+plutil -replace CFBundleVersion            -string "$BUILD"   "$PLIST"
+plutil -replace CCNGitCommit               -string "$COMMIT"  "$PLIST"
+echo "Version: $VERSION (build $BUILD, $COMMIT)"
 cp Resources/AppIcon.icns Resources/CCNLogo.png "$APP/Contents/Resources/"
 
 # Signing: use a stable identity if one exists, so macOS keeps the
