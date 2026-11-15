@@ -1,0 +1,8 @@
+# © Computational Classnotes · CC BY-NC-SA 4.0
+build/
+build.log
+build-previous.log
+*.zip
+.DS_Store
+.swiftpm/
+.build/
