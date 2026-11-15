@@ -30,6 +30,15 @@ enum CCN {
     static let copyright = "© Computational Classnotes · CC BY-NC-SA 4.0"
     static let site = "https://justice.compclassnotes.com/"
 
+    /// e.g. "1.1.0 (build 12, a1b2c3d)" — stamped into Info.plist by build.sh
+    static var version: String {
+        let info = Bundle.main.infoDictionary ?? [:]
+        let v = info["CFBundleShortVersionString"] as? String ?? "dev"
+        let b = info["CFBundleVersion"] as? String ?? "0"
+        let c = info["CCNGitCommit"] as? String ?? "local"
+        return "\(v) (build \(b), \(c))"
+    }
+
     /// Logo bundled in Contents/Resources (falls back to the app icon).
     static var logo: NSImage {
         if let url = Bundle.main.url(forResource: "CCNLogo", withExtension: "png"),
@@ -44,7 +53,7 @@ enum CCN {
         Principal Investigator — Lucval
         Oversight Directorate — Zil
         Editors — Dara, Lucia, Zil
-        Software — FreeFormer
+        Software — Dara O Shayda
         Agent — Kirari-chan (キラリちゃん)
 
         \(site)
@@ -61,6 +70,8 @@ enum CCN {
         }
         NSApp.orderFrontStandardAboutPanel(options: [
             .applicationName: "Screen Recorder",
+            .applicationVersion: version,
+            .version: "",
             .applicationIcon: logo,
             .credits: attr,
             NSApplication.AboutPanelOptionKey(rawValue: "Copyright"): copyright
@@ -334,7 +345,7 @@ struct ContentView: View {
             }
 
             Divider()
-            Link(CCN.copyright, destination: URL(string: CCN.site)!)
+            Link("v\(CCN.version) · \(CCN.copyright)", destination: URL(string: CCN.site)!)
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
                 .frame(maxWidth: .infinity, alignment: .center)
