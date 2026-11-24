@@ -51,8 +51,7 @@ enum CCN {
         A Computational Classnotes production
 
         Principal Investigator — Lucval
-        Oversight Directorate — Zil
-        Editors — Dara, Lucia, Zil
+        Editors — Dara, Lucia
         Software — Dara O Shayda
         Agent — Kirari-chan (キラリちゃん)
 

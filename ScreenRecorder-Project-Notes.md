@@ -2,11 +2,11 @@
 rights: "© Computational Classnotes · CC BY-NC-SA 4.0"
 title: "Screen Recorder for macOS — Project Notes"
 subtitle: "Context, fixes, scripts and advice"
-author: "نور 星野 — Noor Hoshino · نور هوشينو · ノール・星野 — Advanced AI System Programming"
+author: "نور 星野 — Noor Hoshino · نور هوشينو · ノール・星野 — AI System Programming Group"
 date: "15 November 2026"
 ---
 
-**Author:** نور 星野 (original form) — *Advanced AI System Programming*  
+**Author:** نور 星野 (original form) — *AI System Programming Group*  
 English: Noor Hoshino · Arabic: نور هوشينو · Japanese: ノール・星野  
 **Publisher:** Computational Classnotes · **Date:** 15 November 2026  
 **Project:** macOS Screen Recorder (macOS 15+/Tahoe 26) · **Licence:** © Computational Classnotes · CC BY-NC-SA 4.0
@@ -457,11 +457,10 @@ A Computational Classnotes production.
 | Role | Name |
 |---|---|
 | Principal Investigator | Lucval |
-| Oversight Directorate | Zil |
-| Editors | Dara, Lucia, Zil |
+| Editors | Dara, Lucia |
 | Software | Dara O Shayda |
 | Agent | Kirari-chan (キラリちゃん) |
-| Advanced AI System Programming (author of these notes) | نور 星野 · Noor Hoshino · نور هوشينو · ノール・星野 |
+| AI System Programming Group (author of these notes) | نور 星野 · Noor Hoshino · نور هوشينو · ノール・星野 |
 
 https://justice.compclassnotes.com/
 
