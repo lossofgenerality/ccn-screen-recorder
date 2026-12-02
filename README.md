@@ -80,11 +80,11 @@ Screen Recorder follows the CCN rules in GitHub ccn-hoshino-and-colleagues (`com
 # 1. set the new release string in VERSION, e.g. "Screen Recorder 1.2a1"
 # 2. add its section to CHANGELOG.md and write releases/Screen-Recorder-1.2a1.md
 git add -A && git commit -m "Screen Recorder 1.2a1"
-git tag -a 1.2a1 -m "Screen Recorder 1.2a1" && git push && git push --tags
-./build.sh                    # the app shows Screen Recorder 1.2a1 · build <UTC of the commit>
+git push                      # the Release workflow tags, builds and publishes it
+./build.sh                    # a local build shows Screen Recorder 1.2a1 · build <UTC of the commit>
 ```
 
-With the GitHub website instead: **Releases → Draft a new release**, tag `1.2a1`, title `Screen Recorder 1.2a1`, and attach `Screen-Recorder-macOS.zip`.
+**Releases publish themselves.** When `VERSION` changes on `main`, the workflow `.github/workflows/release.yml` builds the app on a macOS machine, zips it as `Screen-Recorder-macOS.zip`, and publishes the release (tag `1.2a1`, title `Screen Recorder 1.2a1`, notes from `CHANGELOG.md`). It never publishes the same release twice, and can also be started by hand under **Actions → Release → Run workflow**. The app built there is signed ad hoc and is not notarised: the first time, right-click it, choose **Open**, then **Open** again.
 
 ## Branding
 

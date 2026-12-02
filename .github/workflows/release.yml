@@ -1,0 +1,110 @@
+# © Computational Classnotes · CC BY-NC-SA 4.0
+#
+# Release Screen Recorder by itself (GitHub ccn-hoshino-and-colleagues, common/working-practice.md, "release versions").
+#
+# When VERSION changes on main (or when the workflow is run by hand), a macOS machine:
+#   1. reads the release string from VERSION, e.g. "Screen Recorder 1.1f", and makes the tag from it, e.g. "1.1f";
+#   2. stops if that release already exists (so nothing is published twice);
+#   3. builds the app with build.sh (release, UTC build and last update stamped; signed ad hoc on GitHub);
+#   4. zips it as Screen-Recorder-macOS.zip (no version number in the file name);
+#   5. publishes the release, titled with the release string, with the CHANGELOG section for it as its notes;
+#   6. once only: removes the old "v1.1.0" release and tag, which this release replaces (owner, 2 December 2026, 19:43).
+# Nobody needs to do anything by hand: change VERSION and CHANGELOG.md, commit, push.
+
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: [VERSION, .github/workflows/release.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the release string from VERSION
+        id: rel
+        run: |
+          RELEASE="$(grep -v '^[[:space:]]*#' VERSION | grep -v '^[[:space:]]*$' | head -1 | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+          TAG="${RELEASE##* }"
+          if ! [[ "$TAG" =~ ^[0-9]+\.[0-9]+(a[0-9]+|b[0-9]+|f)$ ]]; then
+            echo "VERSION does not hold a release string such as 'Screen Recorder 1.2a1': '$RELEASE'"; exit 1
+          fi
+          echo "release=$RELEASE" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Release: $RELEASE · tag $TAG"
+
+      - name: Stop if this release already exists
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ steps.rel.outputs.tag }}" >/dev/null 2>&1; then
+            echo "Release ${{ steps.rel.outputs.tag }} already exists; nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build
+        if: steps.exists.outputs.skip == 'false'
+        run: |
+          chmod +x build.sh
+          ./build.sh
+          test -x "build/Screen Recorder.app/Contents/MacOS/ScreenRecorder"
+          /usr/libexec/PlistBuddy -c 'Print :CCNRelease' -c 'Print :CCNBuild' -c 'Print :CCNUpdated' "build/Screen Recorder.app/Contents/Info.plist"
+
+      - name: Zip
+        if: steps.exists.outputs.skip == 'false'
+        run: |
+          ditto -c -k --keepParent "build/Screen Recorder.app" Screen-Recorder-macOS.zip
+          ls -l Screen-Recorder-macOS.zip
+
+      - name: Release notes from CHANGELOG.md
+        if: steps.exists.outputs.skip == 'false'
+        run: |
+          awk -v rel="## ${{ steps.rel.outputs.release }}" '
+            index($0, rel) == 1 { on = 1; next }
+            on && /^## / { exit }
+            on { print }' CHANGELOG.md > notes.md
+          BUILD="$(/usr/libexec/PlistBuddy -c 'Print :CCNBuild' "build/Screen Recorder.app/Contents/Info.plist")"
+          {
+            echo
+            echo "**Download:** \`Screen-Recorder-macOS.zip\` · build $BUILD. The app is not notarised: the first time, right-click it, choose **Open**, then **Open** again."
+            echo
+            echo "© Computational Classnotes · CC BY-NC-SA 4.0"
+          } >> notes.md
+          cat notes.md
+
+      - name: Publish the release
+        if: steps.exists.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.rel.outputs.tag }}" Screen-Recorder-macOS.zip \
+            --title "${{ steps.rel.outputs.release }}" \
+            --notes-file notes.md \
+            --target "${{ github.sha }}" \
+            --latest
+
+      - name: Remove the old v1.1.0 release and tag (replaced by 1.1f; once only)
+        if: steps.exists.outputs.skip == 'false' && steps.rel.outputs.tag == '1.1f'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.1.0 >/dev/null 2>&1; then
+            gh release delete v1.1.0 --cleanup-tag --yes
+          elif git ls-remote --exit-code --tags origin refs/tags/v1.1.0 >/dev/null 2>&1; then
+            git push origin :refs/tags/v1.1.0
+          fi
+          echo "v1.1.0 removed (if it was there)."
