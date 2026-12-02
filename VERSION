@@ -1,3 +1,5 @@
 # © Computational Classnotes · CC BY-NC-SA 4.0
-# Screen Recorder version (Semantic Versioning). The first non-comment line is the version.
-1.1.0
+# The release string, one for everything (GitHub ccn-hoshino-and-colleagues, common/working-practice.md, "release versions"):
+#   <name> <major>.<minor><stage><n>   stage: a = alpha, b = beta, f = final release (no number), e.g. 1.2a1, 1.2b1, 1.2f
+# The first non-comment line is the release. The build is the UTC time of the commit (YYYY.MM.DD-HHMM), stamped by build.sh.
+Screen Recorder 1.1f

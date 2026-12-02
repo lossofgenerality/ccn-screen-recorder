@@ -18,22 +18,28 @@ xcrun swiftc -O -parse-as-library \
 
 cp Info.plist "$APP/Contents/Info.plist"
 
-# --- Version stamping (single source of truth: VERSION file + Git) ---
-VERSION="$(grep -v '^[[:space:]]*#' VERSION 2>/dev/null | head -1 | tr -d '[:space:]')"
-VERSION="${VERSION:-0.0.0}"
-if git rev-parse --git-dir >/dev/null 2>&1; then
-  BUILD="$(git rev-list --count HEAD)"                       # commit count → build number
-  COMMIT="$(git rev-parse --short HEAD)"
-  git diff --quiet HEAD -- . 2>/dev/null || COMMIT="${COMMIT}-dirty"
+# --- Release and build stamping (GitHub ccn-hoshino-and-colleagues, common/working-practice.md) ---
+# The release string comes from VERSION; the build is the UTC time of the commit, YYYY.MM.DD-HHMM
+# (the time of building when there is no Git copy or there are uncommitted changes). No Git commit strings.
+RELEASE="$(grep -v '^[[:space:]]*#' VERSION 2>/dev/null | grep -v '^[[:space:]]*$' | head -1 | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+RELEASE="${RELEASE:-Screen Recorder unreleased}"
+if git rev-parse --git-dir >/dev/null 2>&1 && git diff --quiet HEAD -- . 2>/dev/null; then
+  STAMP="$(TZ=UTC git log -1 --date=format-local:'%Y %m %d %H %M' --format=%cd)"
 else
-  BUILD="$(date +%Y%m%d%H%M)"                                # no Git yet → timestamp
-  COMMIT="local"
+  STAMP="$(date -u +'%Y %m %d %H %M')"
 fi
+read -r Y M D h m <<< "$STAMP"
+BUILD="$Y.$M.$D-$h$m"
+MONTHS=(January February March April May June July August September October November December)
+UPDATED="$((10#$D)) ${MONTHS[$((10#$M - 1))]} $Y, $h:$m UTC"
+SHORT="$(echo "$RELEASE" | grep -oE '[0-9]+\.[0-9]+' | head -1)"
 PLIST="$APP/Contents/Info.plist"
-plutil -replace CFBundleShortVersionString -string "$VERSION" "$PLIST"
-plutil -replace CFBundleVersion            -string "$BUILD"   "$PLIST"
-plutil -replace CCNGitCommit               -string "$COMMIT"  "$PLIST"
-echo "Version: $VERSION (build $BUILD, $COMMIT)"
+plutil -replace CFBundleShortVersionString -string "${SHORT:-0.0}"   "$PLIST"
+plutil -replace CFBundleVersion            -string "$Y.$M.$D.$h$m"   "$PLIST"
+plutil -replace CCNRelease                 -string "$RELEASE"        "$PLIST"
+plutil -replace CCNBuild                   -string "$BUILD"          "$PLIST"
+plutil -replace CCNUpdated                 -string "$UPDATED"        "$PLIST"
+echo "Release: $RELEASE · build $BUILD · updated $UPDATED"
 cp Resources/AppIcon.icns Resources/CCNLogo.png "$APP/Contents/Resources/"
 
 # Signing: use a stable identity if one exists, so macOS keeps the

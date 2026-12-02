@@ -66,23 +66,25 @@ The microphone is only opened when you switch it on yourself.
 
 ## Versioning
 
-- The version is stored in **`VERSION`** (Semantic Versioning, e.g. `1.1.0`). It's the only place to change it.
-- `build.sh` copies it into the app as `CFBundleShortVersionString`. It sets the build number (`CFBundleVersion`) to the Git commit count and records the short commit hash (`CCNGitCommit`, with `-dirty` if there are uncommitted changes). If there's no Git repository, it uses a timestamp and `local`.
-- The app shows the full string in the window footer and the About panel, e.g. `v1.1.0 (build 12, a1b2c3d)`.
-- `CHANGELOG.md` lists what changed in each version.
+Screen Recorder follows the CCN rules in GitHub ccn-hoshino-and-colleagues (`common/working-practice.md`: "release versions", "no version numbers in file names", "every asset shows when it was last updated").
+
+1. **One release string for everything,** kept in **`VERSION`**: `<name> <major>.<minor><stage><n>`, where the stage is `a` for alpha, `b` for beta and `f` for the final release, each with its number except `f` (for example `Screen Recorder 1.2a1`, `1.2b1`, `1.2f`). The current release is **Screen Recorder 1.1f**. No Git commit strings appear in it.
+2. **The build** is the UTC time of the commit, `YYYY.MM.DD-HHMM` (the time of building when the folder is not a Git copy or has uncommitted changes). `build.sh` stamps the release, the build and the date and time last updated into the app (`CCNRelease`, `CCNBuild`, `CCNUpdated`; `CFBundleShortVersionString` gets `<major>.<minor>`).
+3. **The app shows them** in the window footer and the About panel, for example `Screen Recorder 1.1f · build 2026.12.02-1930 · updated 2 December 2026, 19:30 UTC`.
+4. **No version numbers in file names:** files are updated in place and Git keeps the history. The release download is `Screen-Recorder-macOS.zip`.
+5. **The commits behind each release** are listed in `releases/<release>.md` (for example `releases/Screen-Recorder-1.1f.md`), and `CHANGELOG.md` says what changed.
 
 **Making a release**
 
 ```bash
-echo "1.2.0" > VERSION                 # bump: PATCH = fix, MINOR = feature, MAJOR = breaking
-# add a "## [1.2.0]" section to CHANGELOG.md
-git add -A && git commit -m "Release 1.2.0"
-git tag -a v1.2.0 -m "Screen Recorder 1.2.0"
-git push && git push --tags            # GitHub then lists it under Releases
-./build.sh                              # the app now reports v1.2.0 (build N, <commit>)
+# 1. set the new release string in VERSION, e.g. "Screen Recorder 1.2a1"
+# 2. add its section to CHANGELOG.md and write releases/Screen-Recorder-1.2a1.md
+git add -A && git commit -m "Screen Recorder 1.2a1"
+git tag -a 1.2a1 -m "Screen Recorder 1.2a1" && git push && git push --tags
+./build.sh                    # the app shows Screen Recorder 1.2a1 · build <UTC of the commit>
 ```
 
-When you upload through the GitHub website instead, make the release on the repository's **Releases → Draft a new release** page with the tag `v1.2.0`.
+With the GitHub website instead: **Releases → Draft a new release**, tag `1.2a1`, title `Screen Recorder 1.2a1`, and attach `Screen-Recorder-macOS.zip`.
 
 ## Branding
 

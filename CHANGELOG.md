@@ -1,21 +1,24 @@
 <!-- © Computational Classnotes · CC BY-NC-SA 4.0 -->
 # Changelog
 
-All notable changes to Screen Recorder. Versions follow [Semantic Versioning](https://semver.org/): MAJOR.MINOR.PATCH.
-The current version is stored in the `VERSION` file. Each release is tagged in Git as `vX.Y.Z`.
+All notable changes to Screen Recorder. Releases follow the CCN release string, `<name> <major>.<minor><stage><n>` (`a` alpha, `b` beta, `f` final), kept in `VERSION`; the commits behind each release are listed in `releases/`. Until 2 December 2026 the releases were numbered 1.0.0 and 1.1.0 (Semantic Versioning); they are now Screen Recorder 1.0f and 1.1f.
 
-## [1.1.0] — 2026-11-15
+## Screen Recorder 1.1f · updated 15 November 2026 (formerly 1.1.0)
 ### Added
 - Optional **USB microphone**: "Also record microphone" switch and mic picker (external mics are preferred, ↻ rescans). The mic is saved as its own audio track.
 - `NSMicrophoneUsageDescription` (the mic is only used when switched on).
 - Stable code signing in `build.sh` ("CCN Code Signing" / "Apple Development") so permissions survive rebuilds.
-- Version string shown in the window footer and About panel. `build.sh` fills it in from `VERSION` and Git.
+- The release, build and date last updated shown in the window footer and About panel, stamped by `build.sh` from `VERSION` and the commit time (CCN scheme from 2 December 2026; at first Semantic Versioning with the Git commit).
 - CCN copyright header on every source file, plus `LICENSE.md`.
+
+### Changed (2 December 2026)
+- Credits follow `common/identity.md`: Principal Investigator Lucval; Editors Dara, Lucia; Software FreeFormer; Agent Kirari-chan (キラリちゃん).
+- Versioning moved to the CCN scheme (`VERSION`, `releases/`); the download is `Screen-Recorder-macOS.zip`.
 
 ### Fixed
 - Swift 6 concurrency warnings in `Recorder.swift` (`NSLock` used in async code, non-Sendable capture).
 
-## [1.0.0] — 2026-11-15
+## Screen Recorder 1.0f · updated 15 November 2026 (formerly 1.0.0)
 ### Added
 - Screen recording with ScreenCaptureKit and **internal system audio only** (no microphone).
 - Area selection overlay on all displays (drag · Return = whole screen · Esc = cancel), plus a red frame while recording.

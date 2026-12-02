@@ -30,13 +30,15 @@ enum CCN {
     static let copyright = "© Computational Classnotes · CC BY-NC-SA 4.0"
     static let site = "https://justice.compclassnotes.com/"
 
-    /// e.g. "1.1.0 (build 12, a1b2c3d)" — stamped into Info.plist by build.sh
-    static var version: String {
-        let info = Bundle.main.infoDictionary ?? [:]
-        let v = info["CFBundleShortVersionString"] as? String ?? "dev"
-        let b = info["CFBundleVersion"] as? String ?? "0"
-        let c = info["CCNGitCommit"] as? String ?? "local"
-        return "\(v) (build \(b), \(c))"
+    /// Release, build and last update, stamped into Info.plist by build.sh, e.g.
+    /// "Screen Recorder 1.1f · build 2026.12.02-1930 · updated 2 December 2026, 19:30 UTC".
+    /// One release string for everything; no Git commit strings (common/working-practice.md).
+    static var release: String { info("CCNRelease", "Screen Recorder unreleased") }
+    static var build: String { info("CCNBuild", "unbuilt") }
+    static var updated: String { info("CCNUpdated", "unbuilt") }
+    static var version: String { "\(release) · build \(build) · updated \(updated)" }
+    private static func info(_ key: String, _ fallback: String) -> String {
+        Bundle.main.infoDictionary?[key] as? String ?? fallback
     }
 
     /// Logo bundled in Contents/Resources (falls back to the app icon).
@@ -52,7 +54,7 @@ enum CCN {
 
         Principal Investigator — Lucval
         Editors — Dara, Lucia
-        Software — Dara O Shayda
+        Software — FreeFormer
         Agent — Kirari-chan (キラリちゃん)
 
         \(site)
@@ -344,7 +346,7 @@ struct ContentView: View {
             }
 
             Divider()
-            Link("v\(CCN.version) · \(CCN.copyright)", destination: URL(string: CCN.site)!)
+            Link("\(CCN.version)\n\(CCN.copyright)", destination: URL(string: CCN.site)!)
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
                 .frame(maxWidth: .infinity, alignment: .center)

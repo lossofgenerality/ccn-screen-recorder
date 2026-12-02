@@ -458,7 +458,7 @@ A Computational Classnotes production.
 |---|---|
 | Principal Investigator | Lucval |
 | Editors | Dara, Lucia |
-| Software | Dara O Shayda |
+| Software | FreeFormer |
 | Agent | Kirari-chan (キラリちゃん) |
 | AI System Programming Group (author of these notes) | نور 星野 · Noor Hoshino · نور هوشينو · ノール・星野 |
 
