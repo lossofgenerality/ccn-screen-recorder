@@ -40,7 +40,7 @@ plutil -replace CCNRelease                 -string "$RELEASE"        "$PLIST"
 plutil -replace CCNBuild                   -string "$BUILD"          "$PLIST"
 plutil -replace CCNUpdated                 -string "$UPDATED"        "$PLIST"
 echo "Release: $RELEASE · build $BUILD · updated $UPDATED"
-cp Resources/AppIcon.icns Resources/CCNLogo.png "$APP/Contents/Resources/"
+cp Resources/AppIcon.icns Resources/CCNLogo.png Resources/BricolageGrotesque-Bold.ttf Resources/BricolageGrotesque-OFL.txt "$APP/Contents/Resources/"
 
 # Signing: use a stable identity if one exists, so macOS keeps the
 # Screen Recording / Microphone permissions across rebuilds.

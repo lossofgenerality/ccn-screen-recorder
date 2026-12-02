@@ -13,6 +13,7 @@
     <key>LSMinimumSystemVersion</key>   <string>15.0</string>
     <key>CFBundleIconFile</key>         <string>AppIcon</string>
     <key>NSHighResolutionCapable</key>  <true/>
+    <key>ATSApplicationFontsPath</key>  <string>.</string>
     <key>NSPrincipalClass</key>         <string>NSApplication</string>
     <key>NSScreenCaptureUsageDescription</key>
     <string>Screen Recorder captures the selected screen area and the Mac's internal system audio.</string>

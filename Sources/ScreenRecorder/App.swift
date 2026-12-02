@@ -243,6 +243,33 @@ final class AppModel: ObservableObject {
 
 // MARK: - View
 
+/// "Computational Classnotes" in the CCN's two colours (GitHub ccn-hoshino-and-colleagues, common/brand/README.md, 1.2):
+/// "Computational" in ink #17202B and "Classnotes" in Orange Ink #A35206; on dark grounds #F2F4F7 and #FFB26B.
+/// Bricolage Grotesque 700 is bundled in Contents/Resources (ATSApplicationFontsPath); the system font stands in without it.
+struct CCNName: View {
+    var size: CGFloat = 12
+
+    private static func adaptive(_ light: UInt32, _ dark: UInt32) -> Color {
+        func rgb(_ v: UInt32) -> NSColor {
+            NSColor(srgbRed: CGFloat((v >> 16) & 0xFF) / 255, green: CGFloat((v >> 8) & 0xFF) / 255, blue: CGFloat(v & 0xFF) / 255, alpha: 1)
+        }
+        return Color(nsColor: NSColor(name: nil) { appearance in
+            appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? rgb(dark) : rgb(light)
+        })
+    }
+    static let ink = adaptive(0x17202B, 0xF2F4F7)
+    static let orange = adaptive(0xA35206, 0xFFB26B)
+
+    var body: some View {
+        HStack(spacing: size * 0.3) {
+            Text("Computational").foregroundStyle(Self.ink)
+            Text("Classnotes").foregroundStyle(Self.orange)
+        }
+        .font(.custom("BricolageGrotesque-Bold", size: size))
+        .accessibilityElement(children: .combine)
+    }
+}
+
 struct ContentView: View {
     @EnvironmentObject var model: AppModel
 
@@ -257,7 +284,7 @@ struct ContentView: View {
                     .help("About")
                 VStack(alignment: .leading, spacing: 0) {
                     Text("Screen Recorder").font(.title3.bold())
-                    Text("Computational Classnotes").font(.caption).foregroundStyle(.secondary)
+                    CCNName()
                 }
                 if model.isRecording {
                     Circle().fill(.red).frame(width: 9, height: 9)
