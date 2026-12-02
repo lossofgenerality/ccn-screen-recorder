@@ -88,4 +88,4 @@ git push                      # the Release workflow tags, builds and publishes 
 
 ## Branding
 
-`Resources/ccn-logo.svg` is the CCN app icon source. `build.sh` copies `AppIcon.icns` (the Dock/Finder icon) and `CCNLogo.png` (the logo in the window header and the About panel) into the app bundle. **Screen Recorder → About Screen Recorder** (or a click on the logo) shows the production-team credits and the copyright line.
+`Resources/ccn-logo.svg` is the CCN app icon source: the CCN tile (`common/brand/ccn-tile.svg`, since 1.2f). `build.sh` copies `AppIcon.icns` (the Dock/Finder icon) and `CCNLogo.png` (the logo in the window header and the About panel) into the app bundle. **Screen Recorder → About Screen Recorder** (or a click on the logo) shows the production-team credits and the copyright line.
