@@ -2,4 +2,4 @@
 # The release string, one for everything (GitHub ccn-hoshino-and-colleagues, common/working-practice.md, "release versions"):
 #   <name> <major>.<minor><stage><n>   stage: a = alpha, b = beta, f = final release (no number), e.g. 1.2a1, 1.2b1, 1.2f
 # The first non-comment line is the release. The build is the UTC time of the commit (YYYY.MM.DD-HHMM), stamped by build.sh.
-Screen Recorder 1.2f
+Screen Recorder 1.3f

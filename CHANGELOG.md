@@ -3,10 +3,13 @@
 
 All notable changes to Screen Recorder. Releases follow the CCN release string, `<name> <major>.<minor><stage><n>` (`a` alpha, `b` beta, `f` final), kept in `VERSION`; the commits behind each release are listed in `releases/`. Until 2 December 2026 the releases were numbered 1.0.0 and 1.1.0 (Semantic Versioning); they are now Screen Recorder 1.0f and 1.1f.
 
+## Screen Recorder 1.3f · updated 2 December 2026
+### Changed
+- **"Computational Classnotes" under the title in the CCN's two colours** (owner, 23:08): "Computational" in ink #17202B, "Classnotes" in Orange Ink #A35206 (#F2F4F7 and #FFB26B in Dark Mode), in Bricolage Grotesque 700, bundled with its licence (SIL OFL 1.1).
+
 ## Screen Recorder 1.2f · updated 2 December 2026
 ### Changed
 - **The app icon and the logo are now the CCN mark** (owner, 2 December 2026, 23:05): "CCN" in Bricolage Grotesque 700, ink #17202B, on the CCN Orange #FA8F2B rounded square (`common/brand/ccn-tile.svg`). It replaces the former navy icon with the dashed frame and red dot, in the Dock, the Finder, the window header and the About panel.
-- **"Computational Classnotes" under the title in the CCN's two colours** (owner, 23:08): "Computational" in ink #17202B, "Classnotes" in Orange Ink #A35206 (#F2F4F7 and #FFB26B in Dark Mode), in Bricolage Grotesque 700, bundled with its licence (SIL OFL 1.1).
 
 ## Screen Recorder 1.1f · updated 15 November 2026 (formerly 1.1.0)
 ### Added
