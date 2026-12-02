@@ -59,7 +59,6 @@ jobs:
       - name: Build
         if: steps.exists.outputs.skip == 'false'
         run: |
-          chmod +x build.sh
           ./build.sh
           test -x "build/Screen Recorder.app/Contents/MacOS/ScreenRecorder"
           /usr/libexec/PlistBuddy -c 'Print :CCNRelease' -c 'Print :CCNBuild' -c 'Print :CCNUpdated' "build/Screen Recorder.app/Contents/Info.plist"
